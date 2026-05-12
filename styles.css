@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light;
+  --ink: #1b1f23;
+  --muted: #52616b;
+  --paper: #fffaf2;
+  --panel: #ffffff;
+  --line: #d7ded8;
+  --green: #2d7d64;
+  --coral: #d36f4c;
+  --gold: #e6b85c;
+  --blue: #4078b8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fffaf2 0%, #eef7f3 52%, #f6efe8 100%);
+  color: var(--ink);
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.intro {
+  display: grid;
+  min-height: 34vh;
+  align-items: end;
+  padding-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 780px;
+  margin-bottom: 16px;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.lede {
+  max-width: 680px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.controls,
+.result-row,
+.visualizer {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 20px 60px rgba(31, 39, 33, 0.09);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #b8c5bd;
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.ratio-card {
+  min-height: 220px;
+  padding: 24px;
+}
+
+.ratio-card + .ratio-card {
+  border-left: 1px solid var(--line);
+}
+
+h2 {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.ratio-display {
+  margin-bottom: 18px;
+  color: var(--green);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.equivalent-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(72px, 1fr));
+  gap: 10px;
+}
+
+.equivalent-list span {
+  display: grid;
+  min-height: 54px;
+  place-items: center;
+  border: 1px solid #cfd8d1;
+  border-radius: 6px;
+  background: #f8fbf8;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.visualizer {
+  padding: 24px;
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bar-track {
+  display: flex;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f0f4f1;
+}
+
+.bar {
+  min-width: 8px;
+  transition: width 160ms ease;
+}
+
+.bar-a {
+  background: var(--gold);
+}
+
+.bar-b {
+  background: var(--coral);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 24px, 1120px);
+    padding: 28px 0;
+  }
+
+  .intro {
+    min-height: 28vh;
+  }
+
+  .controls,
+  .result-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ratio-card + .ratio-card {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .equivalent-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

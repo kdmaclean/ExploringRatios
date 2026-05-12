@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore ratios, equivalent values, and proportional relationships with interactive visual tools."
+    >
+    <title>Exploring Ratios</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Interactive math lab</p>
+          <h1 id="page-title">Exploring Ratios</h1>
+          <p class="lede">
+            Change one value and watch equivalent ratios update across tables, bars, and
+            real-world comparisons.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Ratio explorer">
+        <div class="controls">
+          <label>
+            First value
+            <input id="value-a" type="number" min="1" max="100" value="3">
+          </label>
+          <label>
+            Second value
+            <input id="value-b" type="number" min="1" max="100" value="4">
+          </label>
+        </div>
+
+        <div class="result-row">
+          <article class="ratio-card">
+            <h2>Ratio</h2>
+            <p id="ratio-display" class="ratio-display">3:4</p>
+            <p id="ratio-text">For every 3 parts of one quantity, there are 4 parts of the other.</p>
+          </article>
+
+          <article class="ratio-card">
+            <h2>Equivalent Ratios</h2>
+            <div id="equivalent-list" class="equivalent-list" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <article class="visualizer" aria-label="Ratio bar visualizer">
+          <div class="bar-labels">
+            <span>First value</span>
+            <span>Second value</span>
+          </div>
+          <div class="bar-track">
+            <div id="bar-a" class="bar bar-a"></div>
+            <div id="bar-b" class="bar bar-b"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
