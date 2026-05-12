@@ -5,63 +5,146 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Explore ratios, equivalent values, and proportional relationships with interactive visual tools."
+      content="Explore real public-company financial ratios across industries with an interactive static dashboard."
     >
     <title>Exploring Ratios</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main class="app-shell">
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Interactive math lab</p>
-          <h1 id="page-title">Exploring Ratios</h1>
-          <p class="lede">
-            Change one value and watch equivalent ratios update across tables, bars, and
-            real-world comparisons.
-          </p>
-        </div>
+    <header class="site-header">
+      <div class="title-block">
+        <p class="eyebrow">Public company finance lab</p>
+        <h1>Exploring Ratios</h1>
+        <p class="lede">
+          A real-data dashboard for building intuition about liquidity,
+          leverage, profitability, efficiency, and market ratios across industries.
+        </p>
+      </div>
+      <aside class="source-summary" aria-label="Dataset summary">
+        <span id="company-count">43</span>
+        <p>large public companies, embedded as a static teaching snapshot.</p>
+      </aside>
+    </header>
+
+    <main class="dashboard">
+      <section class="control-strip" aria-label="Explorer controls">
+        <label class="control">
+          Ratio
+          <select id="metric-select"></select>
+        </label>
+        <label class="control">
+          Industry
+          <select id="industry-select"></select>
+        </label>
+        <label class="control">
+          Sort
+          <select id="sort-select">
+            <option value="desc">High to low</option>
+            <option value="asc">Low to high</option>
+            <option value="name">Company name</option>
+          </select>
+        </label>
+        <label class="control search-control">
+          Search
+          <input id="search-input" type="search" placeholder="Ticker, company, segment">
+        </label>
       </section>
 
-      <section class="workspace" aria-label="Ratio explorer">
-        <div class="controls">
-          <label>
-            First value
-            <input id="value-a" type="number" min="1" max="100" value="3">
-          </label>
-          <label>
-            Second value
-            <input id="value-b" type="number" min="1" max="100" value="4">
-          </label>
-        </div>
-
-        <div class="result-row">
-          <article class="ratio-card">
-            <h2>Ratio</h2>
-            <p id="ratio-display" class="ratio-display">3:4</p>
-            <p id="ratio-text">For every 3 parts of one quantity, there are 4 parts of the other.</p>
-          </article>
-
-          <article class="ratio-card">
-            <h2>Equivalent Ratios</h2>
-            <div id="equivalent-list" class="equivalent-list" aria-live="polite"></div>
-          </article>
-        </div>
-
-        <article class="visualizer" aria-label="Ratio bar visualizer">
-          <div class="bar-labels">
-            <span>First value</span>
-            <span>Second value</span>
+      <section class="overview-grid">
+        <article class="panel ratio-lens" aria-labelledby="metric-title">
+          <div class="panel-heading">
+            <p class="section-kicker" id="metric-group">Liquidity</p>
+            <h2 id="metric-title">Quick Ratio</h2>
           </div>
-          <div class="bar-track">
-            <div id="bar-a" class="bar bar-a"></div>
-            <div id="bar-b" class="bar bar-b"></div>
+          <div class="ratio-hero">
+            <div>
+              <p class="hero-label" id="industry-average-label">Selected industry average</p>
+              <p class="hero-number" id="industry-average">0.00</p>
+            </div>
+            <div class="comparison-stack">
+              <div>
+                <span>All-company average</span>
+                <strong id="all-average">0.00</strong>
+              </div>
+              <div>
+                <span>Sample range</span>
+                <strong id="sample-range">0.00 - 0.00</strong>
+              </div>
+            </div>
           </div>
+          <dl class="definition-list">
+            <div>
+              <dt>Formula</dt>
+              <dd id="metric-formula"></dd>
+            </div>
+            <div>
+              <dt>Intuition</dt>
+              <dd id="metric-intuition"></dd>
+            </div>
+          </dl>
+          <p class="teaching-note" id="teaching-note"></p>
         </article>
+
+        <article class="panel" aria-labelledby="industry-chart-title">
+          <div class="panel-heading with-action">
+            <div>
+              <p class="section-kicker">Industry shape</p>
+              <h2 id="industry-chart-title">Averages by Industry</h2>
+            </div>
+            <span class="range-note" id="industry-chart-note"></span>
+          </div>
+          <div id="industry-chart" class="industry-chart"></div>
+        </article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel company-panel" aria-labelledby="company-list-title">
+          <div class="panel-heading with-action">
+            <div>
+              <p class="section-kicker" id="company-list-kicker">Companies</p>
+              <h2 id="company-list-title">Ratio Ranking</h2>
+            </div>
+            <span class="count-pill" id="visible-count"></span>
+          </div>
+          <div class="table-head" aria-hidden="true">
+            <span>Company</span>
+            <span>Segment</span>
+            <span id="value-column-label">Value</span>
+          </div>
+          <div id="company-list" class="company-list"></div>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel detail-panel" aria-labelledby="company-detail-title">
+            <div class="panel-heading">
+              <p class="section-kicker" id="company-industry">Company</p>
+              <h2 id="company-detail-title">Select a company</h2>
+            </div>
+            <div id="snapshot-grid" class="snapshot-grid"></div>
+            <div id="ratio-grid" class="ratio-grid"></div>
+            <p id="company-source" class="company-source"></p>
+          </article>
+
+          <article class="panel" aria-labelledby="similar-title">
+            <div class="panel-heading">
+              <p class="section-kicker">Nearest neighbors</p>
+              <h2 id="similar-title">Similar Values</h2>
+            </div>
+            <div id="similar-list" class="similar-list"></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel data-note" aria-labelledby="data-note-title">
+        <div>
+          <p class="section-kicker">Data</p>
+          <h2 id="data-note-title">Static Snapshot, Real Companies</h2>
+        </div>
+        <p id="data-note-copy"></p>
       </section>
     </main>
 
+    <script src="data/ratio-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
-
